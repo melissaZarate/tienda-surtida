@@ -31,4 +31,5 @@ BigDecimal obtenerTotalEntreFechas(@Param("inicio") LocalDateTime inicio,  @Para
 //reporte de ventas por dia agrupado por fechas de la venta, count cuantas ventas hubo ese dia
 @Query("SELECT DATE(v.fechaVenta),COUNT(v.idVenta), SUM(v.totalVenta) FROM Venta v WHERE v.fechaVenta BETWEEN :inicio AND :fin GROUP BY DATE(v.fechaVenta) ORDER BY DATE(v.fechaVenta)")
 List<Object[]> obtenerReporteVentasDiarias(@Param("inicio") LocalDateTime inicio, @Param("fin") LocalDateTime fin);
+@Query("SELECT COALESCE(SUM(v.totalVenta),0) FROM Venta v") BigDecimal obtenerTotalVentasAcumuladas(); //para sumatoria de ventas hasta l fecha
 }

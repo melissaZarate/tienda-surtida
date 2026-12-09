@@ -59,7 +59,7 @@ public class DashboardServiceImpl implements DashboardService {
         Caja caja = cajaRepository.findByEstadoIgnoreCase("ABIERTA").orElse(null);
         //siexiste caja
         if (caja != null) {
-            dto.setCajaActual(caja.getSaldoFinal());
+            dto.setCajaActual(caja.getTotalIngresos());
         } else {
             dto.setCajaActual(BigDecimal.ZERO);
         }

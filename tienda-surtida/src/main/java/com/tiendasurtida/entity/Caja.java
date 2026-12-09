@@ -32,8 +32,7 @@ public class Caja {
     @Column(name = "total_egresos")
     private BigDecimal totalEgresos;
 
-    @Column(name = "saldo_final")
-    private BigDecimal saldoFinal;
+
 
     @Column(name = "estado", nullable = false)
     private String estado;
@@ -47,14 +46,14 @@ public class Caja {
     public Caja() {
     }
 
-    public Caja(Long idCaja, LocalDateTime fechaApertura, LocalDateTime fechaCierre, BigDecimal montoInicial, BigDecimal totalIngresos, BigDecimal totalEgresos, BigDecimal saldoFinal, String estado, List<Venta> ventas, List<Compra> compras) {
+    public Caja(Long idCaja, LocalDateTime fechaApertura, LocalDateTime fechaCierre, BigDecimal montoInicial, BigDecimal totalIngresos, BigDecimal totalEgresos, String estado, List<Venta> ventas, List<Compra> compras) {
         this.idCaja = idCaja;
         this.fechaApertura = fechaApertura;
         this.fechaCierre = fechaCierre;
         this.montoInicial = montoInicial;
         this.totalIngresos = totalIngresos;
         this.totalEgresos = totalEgresos;
-        this.saldoFinal = saldoFinal;
+       // this.saldoFinal = saldoFinal;
         this.estado = estado;
         this.ventas = ventas;
         this.compras = compras;
@@ -110,13 +109,13 @@ public class Caja {
         this.totalEgresos = totalEgresos;
     }
 
-    public BigDecimal getSaldoFinal() {
+  /*  public BigDecimal getSaldoFinal() {
         return saldoFinal;
-    }
+    }*/
 
-    public void setSaldoFinal(BigDecimal saldoFinal) {
+  /*  public void setSaldoFinal(BigDecimal saldoFinal) {
         this.saldoFinal = saldoFinal;
-    }
+    }*/
 
     public String getEstado() {
         return estado;

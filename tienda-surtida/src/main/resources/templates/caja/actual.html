@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es"
       xmlns:th="http://www.thymeleaf.org"
@@ -6,202 +7,289 @@
 
 <div layout:fragment="contenido">
 
-    <div class="container">
+    <div class="container-fluid px-2 px-sm-3 px-md-4">
 
-        <h2 class="mb-4">
-            <i class="bi bi-cash-stack text-success"></i>
-            Control de Caja
-        </h2>
+        <!-- TITULO -->
+        <div class="mb-4">
+            <h2 class="fw-bold">
+                <i class="bi bi-cash-stack text-success"></i>
+                Control de Caja
+            </h2>
+            <p class="text-muted mb-0">
+                Consulta el estado y los movimientos económicos del negocio.
+            </p>
+        </div>
 
         <!-- MENSAJES -->
-
-        <div th:if="${param.success}">
-            <div class="alert alert-success">
-                Operación realizada correctamente.
-            </div>
+        <div th:if="${param.success}"
+             class="alert alert-success"
+             role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            Operación realizada correctamente.
         </div>
 
-        <div th:if="${param.error}">
-            <div class="alert alert-danger"
-                 th:text="${param.error}">
-            </div>
-        </div>
-
-        <!-- SI NO HAY CAJA ABIERTA -->
-
-        <div th:if="${caja == null}">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body text-center">
-
-                    <i class="bi bi-safe2 display-1 text-secondary"></i>
-
-                    <h4 class="mt-3">
-                        No existe una caja abierta
-                    </h4>
-
-                    <p class="text-muted">
-                        Debe abrir una caja para registrar ventas y compras.
-                    </p>
-
-                    <a th:href="@{/caja/abrir}"
-                       class="btn btn-success btn-lg w-100">
-
-                        <i class="bi bi-unlock-fill"></i>
-                        Abrir Caja
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- SI EXISTE CAJA ABIERTA -->
-
-        <div th:if="${caja != null}">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-header bg-success text-white">
-
-                    <strong>
-                        Caja Abierta
-                    </strong>
-
-                </div>
-
-                <div class="card-body">
-
-                    <div class="mb-3">
-
-                        <small class="text-muted">
-                            Fecha de apertura
-                        </small>
-
-                        <h6 th:text="${#temporals.format(caja.fechaApertura,'dd/MM/yyyy HH:mm')}">
-                        </h6>
-
-                    </div>
-
-                    <hr>
-
-                    <div class="mb-3">
-
-                        <small class="text-muted">
-                            Monto Inicial
-                        </small>
-
-                        <h4 class="text-primary">
-
-                            Bs
-                            <span th:text="${caja.montoInicial}">
-                            </span>
-
-                        </h4>
-
-                    </div>
-
-                    <div class="mb-3">
-
-                        <small class="text-muted">
-                            Ingresos por Ventas
-                        </small>
-
-                        <h4 class="text-success">
-
-                            Bs
-                            <span th:text="${caja.totalIngresos}">
-                            </span>
-
-                        </h4>
-
-                    </div>
-
-                    <div class="mb-3">
-
-                        <small class="text-muted">
-                            Egresos por Compras
-                        </small>
-
-                        <h4 class="text-danger">
-
-                            Bs
-                            <span th:text="${caja.totalEgresos}">
-                            </span>
-
-                        </h4>
-
-                    </div>
-
-                    <hr>
-
-                    <div class="text-center">
-
-                        <small class="text-muted">
-                            Dinero Disponible
-                        </small>
-
-                        <h1 class="text-success">
-
-                            Bs
-                            <span th:text="${caja.saldoFinal}">
-                            </span>
-
-                        </h1>
-
-                    </div>
-
-                </div>
-
-                <div class="card-footer">
-
-                    <form th:action="@{/caja/cerrar}"
-                          method="post">
-
-                        <button type="submit"
-                                class="btn btn-danger btn-lg w-100">
-
-                            <i class="bi bi-lock-fill"></i>
-                            Cerrar Caja
-
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-        <!-- mensaje e cajaparavalidae caja -->
-        <div th:if="${param.error}" class="callout callout-danger">
-            <i class="bi bi-exclamation-triangle-fill"></i>
+        <div th:if="${param.error}"
+             class="alert alert-danger"
+             role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
             <span th:text="${param.error}"></span>
         </div>
 
-        <div th:if="${param.success}" class="callout callout-success">
-            <i class="bi bi-check-circle-fill"></i>
-            <span th:text="${param.success}"></span>
+
+        <!-- ================================= -->
+        <!-- ESTADO DE LA CAJA -->
+        <!-- ================================= -->
+
+        <div th:if="${caja == null}"
+             class="card shadow-sm border-0 mb-4">
+
+            <div class="card-body text-center p-4">
+
+                <i class="bi bi-safe2 display-3 text-secondary"></i>
+
+                <h4 class="mt-3 fw-bold">
+                    No existe una caja abierta
+                </h4>
+
+                <p class="text-muted">
+                    Debe abrir una caja para registrar ventas y compras.
+                </p>
+
+                <a th:href="@{/caja/abrir}"
+                   class="btn btn-success btn-lg w-100 py-3">
+
+                    <i class="bi bi-unlock-fill me-2"></i>
+                    Abrir Caja
+
+                </a>
+
+            </div>
+
         </div>
 
-        <!-- HISTORIAL -->
 
-        <div class="mt-4">
+        <!-- CAJA ABIERTA -->
+        <div th:if="${caja != null}"
+             class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-success text-white py-3">
+
+                <strong>
+                    <i class="bi bi-unlock-fill me-2"></i>
+                    Caja Abierta
+                </strong>
+
+            </div>
+
+            <div class="card-body p-3 p-sm-4">
+
+                <div class="mb-3">
+
+                    <small class="text-muted">
+                        Fecha de apertura
+                    </small>
+
+                    <h6 class="fw-semibold mb-0"
+                        th:text="${#temporals.format(caja.fechaApertura,'dd/MM/yyyy HH:mm')}">
+                    </h6>
+
+                </div>
+
+                <hr>
+
+                <div class="mb-2">
+
+                    <small class="text-muted">
+                        Monto inicial
+                    </small>
+
+                    <h3 class="text-primary fw-bold mb-0">
+                        Bs
+                        <span th:text="${caja.montoInicial}"></span>
+                    </h3>
+
+                </div>
+
+            </div>
+
+           <!--aquiva cerrar caja-->
+            <div class="card-footer bg-white p-3">
+
+                <button type="button"
+                        class="btn btn-danger btn-lg w-100 py-3"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalConfirmarCierre">
+
+                    <i class="bi bi-lock-fill me-2"></i>
+                    Cerrar Caja
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- RESUMEN ECONOMICO DEL DIA -->
+        <!-- ================================= -->
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-primary text-white py-3">
+
+                <strong>
+                    <i class="bi bi-calendar-day me-2"></i>
+                    Resumen económico del día
+                </strong>
+
+            </div>
+
+            <div class="card-body p-3 p-sm-4">
+
+                <!-- INGRESOS -->
+                <div class="mb-4">
+
+                    <small class="text-muted">
+                        Ingresos por ventas
+                    </small>
+
+                    <h3 class="text-success fw-bold mb-0">
+                        Bs
+                        <span th:text="${resumen.ventasHoy}"></span>
+                    </h3>
+
+                </div>
+
+                <!-- EGRESOS -->
+                <div class="mb-4">
+
+                    <small class="text-muted">
+                        Egresos por compras
+                    </small>
+
+                    <h3 class="text-danger fw-bold mb-0">
+                        Bs
+                        <span th:text="${resumen.comprasHoy}"></span>
+                    </h3>
+
+                </div>
+
+                <hr>
+
+                <!-- ACUMULADO ANTERIOR -->
+                <div class="mb-4">
+
+                    <small class="text-muted">
+                        Dinero acumulado
+                    </small>
+
+                    <h3 class="text-primary fw-bold mb-0">
+                        Bs
+                        <span th:text="${resumen.acumuladoAnterior}"></span>
+                    </h3>
+
+                </div>
+
+                <hr>
+
+                <!-- SALDO PRELIMINAR -->
+                <div class="text-center py-3">
+
+                    <small class="text-muted fw-semibold">
+                        DINERO ESTIMADO AL CIERRE
+                    </small>
+
+                    <h1 class="text-success fw-bold my-2"
+                        style="font-size: clamp(2rem, 8vw, 3rem);">
+
+                        Bs
+                        <span th:text="${resumen.saldoPreliminar}"></span>
+
+                    </h1>
+
+                    <small class="text-muted">
+                        Estimación basada en las ventas y compras registradas.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- HISTORIAL -->
+        <!-- ================================= -->
+
+        <div class="mb-4">
 
             <a th:href="@{/caja/historial}"
-               class="btn btn-outline-primary w-100">
+               class="btn btn-outline-primary btn-lg w-100 py-3">
 
-                <i class="bi bi-clock-history"></i>
-                Ver Historial de Cajas
+                <i class="bi bi-clock-history me-2"></i>
+                Ver historial de cajas
 
             </a>
 
         </div>
+        <!-- CONFIRMAR CIERRE DE CAJA -->
+        <div class="modal fade"
+             id="modalConfirmarCierre"
+             tabindex="-1"
+             aria-labelledby="tituloConfirmarCierre"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content border-0 shadow">
+
+                    <div class="modal-body text-center p-4">
+
+                        <div class="mb-3">
+                            <i class="bi bi-lock-fill text-danger"
+                               style="font-size: 3rem;"></i>
+                        </div>
+
+                        <h4 class="fw-bold"
+                            id="tituloConfirmarCierre">
+                            ¿Está seguro de cerrar la caja?
+                        </h4>
+
+
+
+                        <div class="d-grid gap-2 mt-4">
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-lg"
+                                    data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+
+                            <form th:action="@{/caja/cerrar}"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-lg w-100">
+                                    <i class="bi bi-lock-fill me-2"></i>
+                                    Sí, cerrar caja
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
+
 
 </div>
 

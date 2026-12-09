@@ -5,28 +5,28 @@ import java.math.BigDecimal;
 
 public class CajaResumenDTO {
 
-    private BigDecimal acumuladoAnterior;
+  //  private BigDecimal acumuladoAnterior;
     private BigDecimal ventasHoy;
     private BigDecimal comprasHoy;
-    private BigDecimal saldoPreliminar;
+   // private BigDecimal saldoPreliminar;
+    private BigDecimal ventasAcumuladas;
+    private BigDecimal comprasAcuymuladas;
+    private BigDecimal resultadoPreliminar;
+
 
     public CajaResumenDTO() {
     }
+ //nuevo constructor  ahora  caja representara informacion obtenida
 
-    public CajaResumenDTO(BigDecimal acumuladoAnterior, BigDecimal ventasHoy, BigDecimal comprasHoy, BigDecimal saldoPreliminar) {
-        this.acumuladoAnterior = acumuladoAnterior;
+
+    public CajaResumenDTO(BigDecimal ventasHoy, BigDecimal comprasHoy, BigDecimal ventasAcumuladas, BigDecimal comprasAcuymuladas, BigDecimal resultadoPreliminar) {
         this.ventasHoy = ventasHoy;
         this.comprasHoy = comprasHoy;
-        this.saldoPreliminar = saldoPreliminar;
+        this.ventasAcumuladas = ventasAcumuladas;
+        this.comprasAcuymuladas = comprasAcuymuladas;
+        this.resultadoPreliminar = resultadoPreliminar;
     }
-
-    public BigDecimal getAcumuladoAnterior() {
-        return acumuladoAnterior;
-    }
-
-    public void setAcumuladoAnterior(BigDecimal acumuladoAnterior) {
-        this.acumuladoAnterior = acumuladoAnterior;
-    }
+    //getter y setters
 
     public BigDecimal getVentasHoy() {
         return ventasHoy;
@@ -44,11 +44,27 @@ public class CajaResumenDTO {
         this.comprasHoy = comprasHoy;
     }
 
-    public BigDecimal getSaldoPreliminar() {
-        return saldoPreliminar;
+    public BigDecimal getVentasAcumuladas() {
+        return ventasAcumuladas;
     }
 
-    public void setSaldoPreliminar(BigDecimal saldoPreliminar) {
-        this.saldoPreliminar = saldoPreliminar;
+    public void setVentasAcumuladas(BigDecimal ventasAcumuladas) {
+        this.ventasAcumuladas = ventasAcumuladas;
+    }
+
+    public BigDecimal getComprasAcuymuladas() {
+        return comprasAcuymuladas;
+    }
+
+    public void setComprasAcuymuladas(BigDecimal comprasAcuymuladas) {
+        this.comprasAcuymuladas = comprasAcuymuladas;
+    }
+
+    public BigDecimal getResultadoPreliminar() {
+        return resultadoPreliminar;
+    }
+
+    public void setResultadoPreliminar(BigDecimal resultadoPreliminar) {
+        this.resultadoPreliminar = resultadoPreliminar;
     }
 }
