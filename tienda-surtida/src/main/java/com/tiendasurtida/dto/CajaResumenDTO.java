@@ -10,7 +10,7 @@ public class CajaResumenDTO {
     private BigDecimal comprasHoy;
    // private BigDecimal saldoPreliminar;
     private BigDecimal ventasAcumuladas;
-    private BigDecimal comprasAcuymuladas;
+    private BigDecimal comprasAcumuladas;
     private BigDecimal resultadoPreliminar;
 
 
@@ -19,11 +19,11 @@ public class CajaResumenDTO {
  //nuevo constructor  ahora  caja representara informacion obtenida
 
 
-    public CajaResumenDTO(BigDecimal ventasHoy, BigDecimal comprasHoy, BigDecimal ventasAcumuladas, BigDecimal comprasAcuymuladas, BigDecimal resultadoPreliminar) {
+    public CajaResumenDTO(BigDecimal ventasHoy, BigDecimal comprasHoy, BigDecimal ventasAcumuladas, BigDecimal comprasAcumuladas, BigDecimal resultadoPreliminar) {
         this.ventasHoy = ventasHoy;
         this.comprasHoy = comprasHoy;
         this.ventasAcumuladas = ventasAcumuladas;
-        this.comprasAcuymuladas = comprasAcuymuladas;
+        this.comprasAcumuladas = comprasAcumuladas;
         this.resultadoPreliminar = resultadoPreliminar;
     }
     //getter y setters
@@ -52,12 +52,12 @@ public class CajaResumenDTO {
         this.ventasAcumuladas = ventasAcumuladas;
     }
 
-    public BigDecimal getComprasAcuymuladas() {
-        return comprasAcuymuladas;
+    public BigDecimal getComprasAcumuladas() {
+        return comprasAcumuladas;
     }
 
-    public void setComprasAcuymuladas(BigDecimal comprasAcuymuladas) {
-        this.comprasAcuymuladas = comprasAcuymuladas;
+    public void setComprasAcumuladas(BigDecimal comprasAcumuladas) {
+        this.comprasAcumuladas = comprasAcumuladas;
     }
 
     public BigDecimal getResultadoPreliminar() {

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es"
       xmlns:th="http://www.thymeleaf.org"
@@ -6,21 +7,27 @@
 
 <div layout:fragment="contenido">
 
-    <div class="container-fluid">
+    <div class="container-fluid px-2 px-sm-3 px-md-4">
 
         <!-- CABECERA -->
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-2 mb-4">
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="fw-bold mb-1">
+                    <i class="bi bi-clock-history text-primary me-2"></i>
+                    Historial de cajas
+                </h3>
 
-            <h2>
-                <i class="bi bi-clock-history text-primary"></i>
-                Historial de Cajas
-            </h2>
+                <p class="text-muted small mb-0">
+                    Consulta las aperturas y cierres anteriores.
+                </p>
+            </div>
 
             <a th:href="@{/caja}"
                class="btn btn-outline-secondary">
 
-                <i class="bi bi-arrow-left"></i>
+                <i class="bi bi-arrow-left me-1"></i>
                 Volver
 
             </a>
@@ -28,123 +35,188 @@
         </div>
 
         <!-- SIN REGISTROS -->
-
         <div th:if="${#lists.isEmpty(cajas)}"
-             class="alert alert-info">
+             class="card border-0 shadow-sm">
 
-            No existen cajas registradas.
+            <div class="card-body text-center py-5">
 
-        </div>
+                <i class="bi bi-inbox text-secondary"
+                   style="font-size: 3rem;"></i>
 
-        <!-- TABLA -->
+                <h5 class="mt-3 fw-bold">
+                    No hay cajas registradas
+                </h5>
 
-        <div class="card shadow-sm"
-             th:if="${!#lists.isEmpty(cajas)}">
-
-            <div class="card-header">
-
-                <strong>
-                    Historial de Aperturas y Cierres de Caja
-                </strong>
+                <p class="text-muted mb-0">
+                    Cuando comiences a trabajar con una caja,
+                    aparecerá aquí su historial.
+                </p>
 
             </div>
 
-            <div class="table-responsive">
+        </div>
 
-                <table class="table table-hover table-bordered align-middle mb-0">
+        <!-- LISTA DE CAJAS -->
+        <div th:if="${!#lists.isEmpty(cajas)}">
 
-                    <thead class="table-light">
+            <div class="d-flex justify-content-between
+                        align-items-center mb-3">
 
-                    <tr>
+                <h6 class="fw-bold mb-0">
+                    Últimas cajas registradas
+                </h6>
 
-                        <th># Caja</th>
+                <span class="badge bg-light text-dark border"
+                      th:text="${#lists.size(cajas)} + ' registros'">
+                </span>
 
-                        <th>Apertura</th>
+            </div>
 
-                        <th>Cierre</th>
+            <div class="row g-3">
 
-                        <th>Inicial</th>
+                <div class="col-12"
+                     th:each="caja : ${cajas}">
 
-                        <th>Ingresos</th>
+                    <div class="card border-0 shadow-sm mb-0">
 
-                        <th>Egresos</th>
+                        <div class="card-body p-3"
+                             th:with="
+                             ventasCaja=${caja.totalIngresos != null ?
+                             caja.totalIngresos.subtract(caja.montoInicial) : null}">
 
-                        <th>Saldo Final</th>
+                            <!-- IDENTIFICACIÓN -->
+                            <div class="d-flex justify-content-between
+                                        align-items-center flex-wrap gap-2 mb-3">
 
-                        <th>Estado</th>
+                                <h6 class="fw-bold mb-0">
+                                    Caja #
+                                    <span th:text="${caja.idCaja}"></span>
+                                </h6>
 
-                    </tr>
+                                <span th:if="${caja.estado == 'ABIERTA'}"
+                                      class="badge bg-success">
+                                    <i class="bi bi-unlock me-1"></i>
+                                    ABIERTA
+                                </span>
 
-                    </thead>
+                                <span th:if="${caja.estado == 'CERRADA'}"
+                                      class="badge bg-secondary">
+                                    <i class="bi bi-lock me-1"></i>
+                                    CERRADA
+                                </span>
 
-                    <tbody>
+                            </div>
 
-                    <tr th:each="caja : ${cajas}">
+                            <!-- FECHAS -->
+                            <div class="mb-3 small">
 
-                        <td th:text="${caja.idCaja}"></td>
+                                <div class="mb-2">
+                                    <span class="text-muted">
+                                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                                        Apertura:
+                                    </span>
 
-                        <td th:text="${#temporals.format(caja.fechaApertura,'dd/MM/yyyy HH:mm')}">
-                        </td>
+                                    <span class="fw-semibold"
+                                          th:text="${#temporals.format(
+                                          caja.fechaApertura,
+                                          'dd/MM/yyyy HH:mm')}">
+                                    </span>
+                                </div>
 
-                        <td>
+                                <div>
+                                    <span class="text-muted">
+                                        <i class="bi bi-box-arrow-right me-1"></i>
+                                        Cierre:
+                                    </span>
 
-                            <span th:if="${caja.fechaCierre != null}"
-                                  th:text="${#temporals.format(caja.fechaCierre,'dd/MM/yyyy HH:mm')}">
-                            </span>
+                                    <span th:if="${caja.fechaCierre != null}"
+                                          class="fw-semibold"
+                                          th:text="${#temporals.format(
+                                          caja.fechaCierre,
+                                          'dd/MM/yyyy HH:mm')}">
+                                    </span>
 
-                            <span th:if="${caja.fechaCierre == null}">
-                                —
-                            </span>
+                                    <span th:if="${caja.fechaCierre == null}"
+                                          class="text-muted">
+                                        Aún no cerrada
+                                    </span>
+                                </div>
 
-                        </td>
+                            </div>
 
-                        <td class="text-primary fw-bold">
+                            <hr class="my-3">
 
-                            Bs <span th:text="${caja.montoInicial}"></span>
+                            <!-- IMPORTES -->
+                            <div class="row g-3">
 
-                        </td>
+                                <div class="col-6 col-md-4">
 
-                        <td class="text-success fw-bold">
+                                    <small class="text-muted d-block">
+                                        Monto inicial
+                                    </small>
 
-                            Bs <span th:text="${caja.totalIngresos}"></span>
+                                    <span class="fw-bold">
+                                        Bs
+                                        <span th:text="${caja.montoInicial}"></span>
+                                    </span>
 
-                        </td>
+                                </div>
 
-                        <td class="text-danger fw-bold">
+                                <div class="col-6 col-md-4">
 
-                            Bs <span th:text="${caja.totalEgresos}"></span>
+                                    <small class="text-muted d-block">
+                                        Ventas registradas
+                                    </small>
 
-                        </td>
+                                    <span th:if="${ventasCaja != null}"
+                                          class="fw-bold text-success">
+                                        Bs
+                                        <span th:text="${ventasCaja}"></span>
+                                    </span>
 
-                        <td class="fw-bold">
+                                    <span th:if="${ventasCaja == null}"
+                                          class="text-muted small">
+                                        En curso
+                                    </span>
 
-                            Bs <span th:text="${caja.saldoFinal}"></span>
+                                </div>
 
-                        </td>
+                                <div class="col-6 col-md-4">
 
-                        <td>
+                                    <small class="text-muted d-block">
+                                        Compras registradas
+                                    </small>
 
-                            <span th:if="${caja.estado == 'ABIERTA'}"
-                                  class="badge bg-success">
+                                    <span th:if="${caja.totalEgresos != null}"
+                                          class="fw-bold text-danger">
+                                        Bs
+                                        <span th:text="${caja.totalEgresos}"></span>
+                                    </span>
 
-                                ABIERTA
+                                    <span th:if="${caja.totalEgresos == null}"
+                                          class="text-muted small">
+                                        En curso
+                                    </span>
 
-                            </span>
+                                </div>
 
-                            <span th:if="${caja.estado == 'CERRADA'}"
-                                  class="badge bg-secondary">
+                            </div>
 
-                                CERRADA
+                        </div>
 
-                            </span>
+                    </div>
 
-                        </td>
+                </div>
 
-                    </tr>
+            </div>
 
-                    </tbody>
+            <!-- NOTA -->
+            <div class="alert alert-light border mt-4 small mb-0">
 
-                </table>
+                <i class="bi bi-info-circle text-primary me-1"></i>
+
+                Las ventas y compras mostradas corresponden
+                a los movimientos registrados en cada caja.
 
             </div>
 

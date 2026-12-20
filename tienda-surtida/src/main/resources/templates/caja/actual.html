@@ -112,105 +112,141 @@
 
             </div>
 
-           <!--aquiva cerrar caja-->
-            <div class="card-footer bg-white p-3">
-
-                <button type="button"
-                        class="btn btn-danger btn-lg w-100 py-3"
-                        data-bs-toggle="modal"
-                        data-bs-target="#modalConfirmarCierre">
-
-                    <i class="bi bi-lock-fill me-2"></i>
-                    Cerrar Caja
-
-                </button>
-
-            </div>
-
-        </div>
 
 
         <!-- ================================= -->
         <!-- RESUMEN ECONOMICO DEL DIA -->
         <!-- ================================= -->
 
+
+        <!-- RESUMEN DE MOVIMIENTOS Y ACUMULADO -->
+
         <div class="card shadow-sm border-0 mb-4">
 
             <div class="card-header bg-primary text-white py-3">
-
                 <strong>
-                    <i class="bi bi-calendar-day me-2"></i>
-                    Resumen económico del día
+                    <i class="bi bi-bar-chart-line me-2"></i>
+                    Resumen de movimientos
                 </strong>
-
             </div>
 
             <div class="card-body p-3 p-sm-4">
 
-                <!-- INGRESOS -->
-                <div class="mb-4">
+                <!-- MOVIMIENTOS DE HOY -->
+                <h6 class="fw-bold mb-3">Movimientos de hoy</h6>
 
-                    <small class="text-muted">
-                        Ingresos por ventas
-                    </small>
+                <div class="row g-3 mb-4">
 
-                    <h3 class="text-success fw-bold mb-0">
-                        Bs
-                        <span th:text="${resumen.ventasHoy}"></span>
-                    </h3>
+                    <!-- VENTAS -->
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 h-100"
+                             style="background-color: rgba(25, 135, 84, 0.09);">
 
-                </div>
+                            <i class="bi bi-graph-up-arrow text-success fs-4"></i>
 
-                <!-- EGRESOS -->
-                <div class="mb-4">
+                            <small class="text-muted d-block mt-2">
+                                Ventas de hoy
+                            </small>
 
-                    <small class="text-muted">
-                        Egresos por compras
-                    </small>
+                            <h4 class="fw-bold text-success mb-0">
+                                Bs <span th:text="${resumen.ventasHoy}"></span>
+                            </h4>
 
-                    <h3 class="text-danger fw-bold mb-0">
-                        Bs
-                        <span th:text="${resumen.comprasHoy}"></span>
-                    </h3>
+                        </div>
+                    </div>
+
+                    <!-- COMPRAS -->
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 h-100"
+                             style="background-color: rgba(253, 126, 20, 0.09);">
+
+                            <i class="bi bi-cart3 text-warning fs-4"></i>
+
+                            <small class="text-muted d-block mt-2">
+                                Compras de hoy
+                            </small>
+
+                            <h4 class="fw-bold text-warning mb-0">
+                                Bs <span th:text="${resumen.comprasHoy}"></span>
+                            </h4>
+
+                        </div>
+                    </div>
 
                 </div>
 
                 <hr>
 
-                <!-- ACUMULADO ANTERIOR -->
-                <div class="mb-4">
+                <!-- DIFERENCIA ACUMULADA -->
+                <div class="mt-4">
 
-                    <small class="text-muted">
-                        Dinero acumulado
-                    </small>
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-calculator me-2 text-primary"></i>
+                        Desde que comenzaste a usar el sistema
+                    </h6>
 
-                    <h3 class="text-primary fw-bold mb-0">
-                        Bs
-                        <span th:text="${resumen.acumuladoAnterior}"></span>
-                    </h3>
+                    <div class="rounded-3 p-3"
+                         style="background-color: rgba(13, 110, 253, 0.06);">
 
-                </div>
+                        <small class="text-muted">
+                            Diferencia entre ventas y compras
+                        </small>
 
-                <hr>
+                        <h2 class="text-success fw-bold my-2"
+                            style="font-size: clamp(1.7rem, 7vw, 2.3rem);">
 
-                <!-- SALDO PRELIMINAR -->
-                <div class="text-center py-3">
+                            Bs <span th:text="${resumen.resultadoPreliminar}"></span>
 
-                    <small class="text-muted fw-semibold">
-                        DINERO ESTIMADO AL CIERRE
-                    </small>
+                        </h2>
 
-                    <h1 class="text-success fw-bold my-2"
-                        style="font-size: clamp(2rem, 8vw, 3rem);">
+                        <!-- MENSAJE SEGÚN EL RESULTADO -->
 
-                        Bs
-                        <span th:text="${resumen.saldoPreliminar}"></span>
+                        <p th:if="${resumen.resultadoPreliminar.compareTo(T(java.math.BigDecimal).ZERO) > 0}"
+                           class="text-success small mb-0">
 
-                    </h1>
+                            Las ventas registradas superan las compras registradas.
 
-                    <small class="text-muted">
-                        Estimación basada en las ventas y compras registradas.
-                    </small>
+                        </p>
+
+                        <p th:if="${resumen.resultadoPreliminar.compareTo(T(java.math.BigDecimal).ZERO) == 0}"
+                           class="text-muted small mb-0">
+
+                            Las ventas y las compras registradas tienen el mismo importe.
+
+                        </p>
+
+                        <p th:if="${resumen.resultadoPreliminar.compareTo(T(java.math.BigDecimal).ZERO) < 0}"
+                           class="text-danger small mb-0">
+
+                            Las compras registradas superan las ventas registradas.
+
+                        </p>
+
+                    </div>
+
+                    <!-- ACLARACION -->
+                    <div class="alert alert-light border mt-3 mb-0 p-3">
+
+                        <div class="d-flex align-items-start gap-2">
+
+                            <i class="bi bi-info-circle text-primary fs-5"></i>
+
+                            <div>
+                                <strong class="d-block mb-1">
+                                    Importante
+                                </strong>
+
+                                <small class="text-muted">
+                                    Esta diferencia no representa necesariamente
+                                    el dinero que tienes físicamente en caja.
+                                    Es un cálculo basado únicamente en las ventas
+                                    y compras registradas en el sistema.
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -218,8 +254,30 @@
 
         </div>
 
+            <!-- CERRAR CAJA -->
+            <div th:if="${caja != null}" class="card shadow-sm border-0 mb-4">
 
-        <!-- ================================= -->
+                <div class="card-body p-3">
+
+
+
+                    <button type="button"
+                            class="btn btn-danger btn-lg w-100 py-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalConfirmarCierre">
+
+                        <i class="bi bi-lock-fill me-2"></i>
+                        Cerrar caja
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================= -->
         <!-- HISTORIAL -->
         <!-- ================================= -->
 

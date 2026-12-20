@@ -99,7 +99,7 @@ public class CajaServiceImpl implements CajaService {
 
     @Override
     public List<Caja> listarCajas() {
-        return cajaRepository.findAllByOrderByFechaAperturaDesc(); //cajas nuevas aparecenprimero
+        return cajaRepository.findTop10ByOrderByFechaAperturaDesc();
     }
 
     @Override
