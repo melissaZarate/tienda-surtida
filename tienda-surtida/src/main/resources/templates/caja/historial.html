@@ -81,7 +81,7 @@
 
                         <div class="card-body p-3"
                              th:with="
-                             ventasCaja=${caja.totalIngresos != null ?
+                             ventasCaja=${caja.estado=='CERRADA' and caja.totalIngresos != null ?
                              caja.totalIngresos.subtract(caja.montoInicial) : null}">
 
                             <!-- IDENTIFICACIÓN -->
@@ -187,14 +187,14 @@
                                         Compras registradas
                                     </small>
 
-                                    <span th:if="${caja.totalEgresos != null}"
+                                    <span th:if="${caja.estado == 'CERRADA' and caja.totalEgresos != null}"
                                           class="fw-bold text-danger">
                                         Bs
                                         <span th:text="${caja.totalEgresos}"></span>
                                     </span>
 
-                                    <span th:if="${caja.totalEgresos == null}"
-                                          class="text-muted small">
+                                    <span th:if="${caja.estado== 'ABIERTA'}"
+                                          class="text-muted small"> <!--verificar este or-->
                                         En curso
                                     </span>
 

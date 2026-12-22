@@ -476,19 +476,55 @@
 
 
                     </li>
-                    <li class="nav-item"
-                        sec:authorize="hasAnyRole('Duena','Administrador')">
 
-                        <a th:href="@{/caja}"
-                           class="nav-link">
+                    <!-- caja -->
+                    <li class="nav-item" sec:authorize="hasAnyRole('Duena','Administrador','Vendedor')">
+
+                        <a href="#" class="nav-link" data-lte-toggle="treeview">
 
                             <i class="nav-icon bi bi-cash-stack"></i>
 
-                            <p>Caja</p>
+                            <p>
+                                Caja
+                                <i class="nav-arrow bi bi-chevron-right"></i>
+                            </p>
 
                         </a>
 
+                        <ul class="nav nav-treeview">
+
+                            <li class="nav-item"
+                                sec:authorize="hasAnyRole('Duena','Administrador','Vendedor')">
+
+                                <a th:href="@{/caja}"
+                                   class="nav-link">
+
+                                    <i class="bi bi-tod"></i>
+                                    <i class="bi bi-cart nav-icon text-warning"></i>
+                                    <p>Control de caja</p>
+
+                                </a>
+
+                            </li>
+                            <li class="nav-item"
+                                sec:authorize="hasAnyRole('Duena','Administrador','Vendedor')">
+
+                                <a th:href="@{/caja/historial}"
+                                   class="nav-link">
+
+                                    <i class="bi bi-tod"></i>
+                                    <i class="bi bi-cart nav-icon text-warning"></i>
+                                    <p> Historial</p>
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+
                     </li>
+
                     <!-- Usuarios -->
                     <li class="nav-item"
                         sec:authorize="hasAnyRole('Duena','Administrador')">
